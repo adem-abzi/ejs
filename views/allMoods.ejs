@@ -1,0 +1,44 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moods Filter</title>
+  <link rel="stylesheet" href="/css/style.css">
+ 
+  </style>
+</head>
+<body>
+
+  <h1>dailly mood tracker</h1>
+
+  <div class="divbx">
+    <input 
+      type="text" 
+       
+      placeholder="add a latter.."
+    >
+    <button class="btn">ok</button>
+  </div>
+<section class="kbr">
+  <div class="mooods" >
+    <% moods.forEach(mood => { %>
+      <div class="moodbox">
+        <div class="hds">
+          <div class="zoj">
+        <h2><%= mood.emoji %></h2>
+        <h2><%= mood.mood %></h2>
+    </div>
+        <p><%= mood.note %></p>
+        <button class="btn"
+         type="button"
+          onclick="alert('delete mood with id: <%= mood.id %>')"
+        >delete</button>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+</body>
+</html>
